@@ -1,0 +1,20 @@
+{
+ "best_blend": {
+  "mix": 17.787416496107582,
+  "lol": 21.503539321424718,
+  "lo_width_sigma": [
+   0.15,
+   0.1,
+   1
+  ]
+ },
+ "dark_luma": {
+  "FT control": 0.26995994726138406,
+  "FT mixed": 0.24387806722557528,
+  "Input": 0.07352866190157466,
+  "Retinexformer (official)": 0.30278571424029105,
+  "Retinexformer (ours)": 0.2759057383890757,
+  "Retinexformer (ours) + blend": 0.27573086266002367,
+  "Zero-DCE (ours)": 0.3651048544415455
+ }
+}

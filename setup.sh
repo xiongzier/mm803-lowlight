@@ -10,7 +10,8 @@ mv Zero-DCE/Zero-DCE_code/snapshots/Epoch99.pth Zero-DCE/official_Epoch99.pth
 
 git clone https://github.com/caiyuanhao1998/Retinexformer.git
 git -C Retinexformer checkout 2dd9ae05f34a34e2df3b955f743215ac3cda0f82
-cp configs/Repro_RetinexFormer_LOL_v1.yml Retinexformer/Options/
+git -C Retinexformer apply ../patches/retinexformer-mixed-exposure.patch
+cp configs/*.yml Retinexformer/Options/
 ln -sfn ../data Retinexformer/data
 
 mkdir -p data/raw data/unpaired pretrained/retinexformer

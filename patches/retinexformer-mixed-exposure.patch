@@ -1,0 +1,50 @@
+diff --git a/basicsr/data/mixed_exposure.py b/basicsr/data/mixed_exposure.py
+new file mode 100644
+index 0000000..ef18a42
+--- /dev/null
++++ b/basicsr/data/mixed_exposure.py
+@@ -0,0 +1,19 @@
++"""Mixed-exposure augmentation: builds scenes with both dark and bright regions from ordinary LOL pairs.
++
++A smooth random mask m picks the bright region. There the input already equals the target (well lit, optionally
++pushed brighter by a gain so it reaches near-white); elsewhere the input stays the real low-light capture.
++"""
++import random
++import cv2
++import numpy as np
++
++
++def mixed_exposure(gt, lq, max_gain=2.5):
++    h, w = gt.shape[:2]
++    n = random.randint(2, 5)
++    field = cv2.resize(np.random.rand(n, n).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
++    thr, soft = random.uniform(0.1, 0.9), random.uniform(0.02, 0.2)
++    m = (1 / (1 + np.exp(-np.clip((field - thr) / soft, -30, 30))))[..., None].astype(np.float32)
++    gain = random.uniform(1.0, max_gain)
++    target = np.clip(gt * (1 + m * (gain - 1)), 0, 1).astype(np.float32)
++    return target, (m * target + (1 - m) * lq).astype(np.float32)
+diff --git a/basicsr/data/paired_image_dataset.py b/basicsr/data/paired_image_dataset.py
+index 2e48f7c..d5f579b 100644
+--- a/basicsr/data/paired_image_dataset.py
++++ b/basicsr/data/paired_image_dataset.py
+@@ -6,6 +6,7 @@ from basicsr.data.data_util import (paired_paths_from_folder,
+                                     paired_paths_from_lmdb,
+                                     paired_paths_from_meta_info_file)
+ from basicsr.data.transforms import augment, paired_random_crop, paired_random_crop_DP, random_augmentation
++from basicsr.data.mixed_exposure import mixed_exposure
+ from basicsr.utils import FileClient, imfrombytes, img2tensor, padding, padding_DP, imfrombytesDP
+ 
+ import random
+@@ -113,7 +114,11 @@ class Dataset_PairedImage(data.Dataset):
+             # flip, rotation augmentations
+             if self.geometric_augs:
+                 img_gt, img_lq = random_augmentation(img_gt, img_lq)
+-            
++
++            # mixed-exposure augmentation (off unless mixed_exposure_prob is set in the config)
++            if random.random() < self.opt.get('mixed_exposure_prob', 0):
++                img_gt, img_lq = mixed_exposure(img_gt, img_lq)
++
+         # BGR to RGB, HWC to CHW, numpy to tensor
+         img_gt, img_lq = img2tensor([img_gt, img_lq],
+                                     bgr2rgb=True,
