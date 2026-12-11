@@ -11,6 +11,7 @@
  "dark_luma": {
   "FT control": 0.26995994726138406,
   "FT mixed": 0.24387806722557528,
+  "FT mixed v2": 0.3220465691488184,
   "Input": 0.07352866190157466,
   "Retinexformer (official)": 0.30278571424029105,
   "Retinexformer (ours)": 0.2759057383890757,

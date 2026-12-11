@@ -8,3 +8,5 @@ results/unpaired/
 __pycache__/
 blind_eval*
 results/mixed/
+old_blind_eval*
+results/video/
