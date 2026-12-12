@@ -17,9 +17,29 @@ from skimage.metrics import structural_similarity as ssim
 
 T = dict(indoor=['pair11', 'pair21', 'pair1', 'pair19', 'pair4', 'pair9'],
          outdoor=['MVI_' + s for s in '0898 0928 0906 0975 1001 0997 1003 1026 1030 1032'.split()])
+SPLIT = os.environ.get('SDSD_SPLIT', 'test')  # test (all 16 clips) | dev | final
+# 'dev' / 'final': halves of the official test clips (results/sdsd_split.json, seeded). Development uses only 'dev'.
+if SPLIT in ('dev', 'final'):
+    T = json.load(open(f'{ROOT}/results/sdsd_split.json'))[SPLIT]
+DATA = f'{ROOT}/data/SDSD'
+SUF = '' if SPLIT == 'test' else '_' + SPLIT
 W, H = 960, 512
 GX, GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
 warp = lambda im, f: cv2.remap(im, GX + f[..., 0], GY + f[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+def temporal_filter(O, alpha):
+    """Flow-guided recursive filter on a method's own outputs: y_t = (1-a) o_t + a warp(y_{t-1}). No reference frames used.
+    Pixels whose flow fails a forward-backward check, or whose colour differs strongly, keep the current frame."""
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); g = lambda x: cv2.cvtColor(x, cv2.COLOR_RGB2GRAY)
+    Y = [O[0].astype(np.float32)]
+    for o in O[1:]:
+        o = o.astype(np.float32); prev = Y[-1].clip(0, 255).astype(np.uint8)
+        f, r = dis.calc(g(o.astype(np.uint8)), g(prev), None), dis.calc(g(prev), g(o.astype(np.uint8)), None)
+        w = warp(Y[-1], f); ok = (np.linalg.norm(f + warp(r, f), axis=2) < 1) & (np.abs(w - o).mean(2) < 25)
+        a = alpha * cv2.GaussianBlur(ok.astype(np.float32), (0, 0), 2)[..., None]
+        Y.append((1 - a) * o + a * w)
+    return [y.round().clip(0, 255).astype(np.uint8) for y in Y]
+
+
 load = lambda p: cv2.resize(np.load(p), (W, H))[..., ::-1].copy()  # files are BGR
 
 
@@ -33,11 +53,13 @@ def main():
     for n, (k, p) in P.items():
         run = (load_rf if k == 'rf' else load_zdce)(p)[1]; M[n] = lambda img, run=run: to_np(run(img))
     M['Retinexformer (ours) + blend'] = blend(M['Retinexformer (ours)']); M['GT'] = None
+    TF = [(n, float(v)) for n, v in (e.rsplit('=', 1) for e in os.environ.get('TF', '').split(',') if e)]  # e.g. TF='Retinexformer (ours)=0.5,Retinexformer (ours)=0.8'
+    for n, al in TF: M[f'{n} + TF{al:g}'] = M[n]
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); g = lambda x: cv2.cvtColor(x, cv2.COLOR_RGB2GRAY)
     rec = {n: {} for n in M}
     for part, clips in T.items():
         for c in clips:
-            F = sorted(glob.glob(f'{ROOT}/data/SDSD/{part}_static_np/input/{c}/*.npy'))
+            F = sorted(glob.glob(f'{DATA}/{part}_static_np/input/{c}/*.npy'))
             X = [load(f) for f in F]; Y = [load(f.replace('/input/', '/GT/')) for f in F]
             fl = []
             for a, b in zip(Y, Y[1:]):
@@ -46,7 +68,8 @@ def main():
             br = [cv2.GaussianBlur(luma(x.astype(np.float32) / 255), (0, 0), 3) > 0.7 for x in X]
             for n, fn in M.items():
                 O = Y if n == 'GT' else [fn(x) for x in X]
-                od = f'{ROOT}/results/video/{n}/{c}'; os.makedirs(od, exist_ok=True)
+                if ' + TF' in n: O = temporal_filter(O, float(n.rsplit(' + TF', 1)[1]))
+                od = f'{ROOT}/results/video{SUF}/{n}/{c}'; os.makedirs(od, exist_ok=True)
                 for i, o in enumerate(O): cv2.imwrite(f'{od}/{i:03d}.png', o[..., ::-1])
                 o = [v.astype(np.float32) / 255 for v in O]; mu = np.mean([luma(v).mean() for v in o]); e, eb = [], []
                 for i, (f, ok) in enumerate(fl):
@@ -68,7 +91,7 @@ def main():
             s += f" | {part} " + ('' if n == 'GT' else f"PSNR {np.mean([x['psnr'] for x in v]):.2f} SSIM {np.mean([x['ssim'] for x in v]):.3f} ") + f"flicker {np.mean([x['flicker'] for x in v]):.2f} luma {np.mean([x['luma'] for x in v]):.2f}"
         q = lambda k: sum(x[k] for x in r.values())
         print(s + f" | bright flicker {100 * q('bright_err_sum') / q('bright_err_n'):.2f} damaged {100 * q('damaged') / q('bright_px'):.1f}%")
-    json.dump(rec, open(f'{ROOT}/results/video_metrics.json', 'w'), indent=1)
+    json.dump(rec, open(f'{ROOT}/results/video_metrics{SUF}.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,30 @@
+{
+ "dev": {
+  "indoor": [
+   "pair1",
+   "pair11",
+   "pair9"
+  ],
+  "outdoor": [
+   "MVI_0975",
+   "MVI_1001",
+   "MVI_1003",
+   "MVI_1026",
+   "MVI_1030"
+  ]
+ },
+ "final": {
+  "indoor": [
+   "pair19",
+   "pair21",
+   "pair4"
+  ],
+  "outdoor": [
+   "MVI_0898",
+   "MVI_0906",
+   "MVI_0928",
+   "MVI_0997",
+   "MVI_1032"
+  ]
+ }
+}

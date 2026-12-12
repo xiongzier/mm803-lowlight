@@ -1,0 +1,20 @@
+done pair1
+done pair11
+done pair9
+done MVI_0975
+done MVI_1001
+done MVI_1003
+done MVI_1026
+done MVI_1030
+Input                          | indoor PSNR 10.71 SSIM 0.278 flicker 7.60 luma 0.06 | outdoor PSNR 18.27 SSIM 0.599 flicker 7.63 luma 0.09 | bright flicker 0.29 damaged 0.0%
+Retinexformer (official)       | indoor PSNR 19.85 SSIM 0.770 flicker 4.98 luma 0.40 | outdoor PSNR 13.46 SSIM 0.563 flicker 5.03 luma 0.40 | bright flicker 0.52 damaged 69.2%
+Retinexformer (ours)           | indoor PSNR 22.21 SSIM 0.798 flicker 5.61 luma 0.37 | outdoor PSNR 14.70 SSIM 0.593 flicker 4.94 luma 0.38 | bright flicker 2.03 damaged 83.7%
+Zero-DCE (ours)                | indoor PSNR 19.96 SSIM 0.608 flicker 8.12 luma 0.37 | outdoor PSNR 11.84 SSIM 0.420 flicker 7.71 luma 0.43 | bright flicker 0.19 damaged 3.7%
+FT v4 p25                      | indoor PSNR 18.95 SSIM 0.771 flicker 2.46 luma 0.41 | outdoor PSNR 13.10 SSIM 0.583 flicker 3.53 luma 0.41 | bright flicker 0.26 damaged 5.1%
+FT v5 p25 g15                  | indoor PSNR 18.92 SSIM 0.769 flicker 2.44 luma 0.41 | outdoor PSNR 13.35 SSIM 0.587 flicker 3.55 luma 0.40 | bright flicker 0.32 damaged 24.2%
+FT v5 p15                      | indoor PSNR 18.54 SSIM 0.770 flicker 2.41 luma 0.42 | outdoor PSNR 13.03 SSIM 0.582 flicker 3.49 luma 0.41 | bright flicker 0.24 damaged 7.2%
+Retinexformer (ours) + blend   | indoor PSNR 22.26 SSIM 0.798 flicker 5.61 luma 0.37 | outdoor PSNR 14.70 SSIM 0.593 flicker 4.94 luma 0.38 | bright flicker 0.38 damaged 10.3%
+GT                             | indoor flicker 1.49 luma 0.31 | outdoor flicker 4.89 luma 0.20 | bright flicker 0.22 damaged 5.4%
+FT v4 p25 + TF0.5              | indoor PSNR 18.95 SSIM 0.778 flicker 1.36 luma 0.41 | outdoor PSNR 13.10 SSIM 0.594 flicker 1.69 luma 0.41 | bright flicker 0.20 damaged 5.2%
+FT v5 p25 g15 + TF0.5          | indoor PSNR 18.92 SSIM 0.776 flicker 1.35 luma 0.41 | outdoor PSNR 13.36 SSIM 0.597 flicker 1.70 luma 0.40 | bright flicker 0.21 damaged 24.2%
+FT v5 p15 + TF0.5              | indoor PSNR 18.54 SSIM 0.777 flicker 1.34 luma 0.42 | outdoor PSNR 13.03 SSIM 0.593 flicker 1.67 luma 0.41 | bright flicker 0.18 damaged 7.2%

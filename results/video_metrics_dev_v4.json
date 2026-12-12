@@ -1,0 +1,1082 @@
+{
+ "Input": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.05368505045771599,
+   "flicker": 8.476772661606217,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 10.936451972313964,
+   "ssim": 0.2788661491085508
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.055281560868024826,
+   "flicker": 7.915312485280027,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 11.088553283231766,
+   "ssim": 0.27359771130083826
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.06609280407428741,
+   "flicker": 6.411854995239451,
+   "bright_err_sum": 0.7257990837097168,
+   "bright_err_n": 2682,
+   "damaged": 0,
+   "bright_px": 2773,
+   "psnr": 10.09794593870792,
+   "ssim": 0.2821144524470718
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.06613455712795258,
+   "flicker": 9.938860555425999,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 16.318564574357495,
+   "ssim": 0.44342634389227237
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.11901635676622391,
+   "flicker": 5.488377126605841,
+   "bright_err_sum": 61.580345153808594,
+   "bright_err_n": 22333,
+   "damaged": 0,
+   "bright_px": 23103,
+   "psnr": 19.372996907721422,
+   "ssim": 0.7324338419755579
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.0772203728556633,
+   "flicker": 8.34686289328711,
+   "bright_err_sum": 2.8068671226501465,
+   "bright_err_n": 1689,
+   "damaged": 0,
+   "bright_px": 1746,
+   "psnr": 21.54039742386345,
+   "ssim": 0.6960166822391148
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.09265784174203873,
+   "flicker": 7.188560527326199,
+   "bright_err_sum": 67.30367279052734,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 15.144414193902247,
+   "ssim": 0.4838618344597942
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.07991998642683029,
+   "flicker": 7.168835177224936,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.96116889641966,
+   "ssim": 0.6372191348163386
+  }
+ },
+ "Retinexformer (official)": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.38894158601760864,
+   "flicker": 5.186688923686474,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 19.64872984457705,
+   "ssim": 0.7862304026866835
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.4200572371482849,
+   "flicker": 5.009994567493133,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 17.492789078970876,
+   "ssim": 0.7508808309568362
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.3894729018211365,
+   "flicker": 4.736292981267535,
+   "bright_err_sum": 27.21979522705078,
+   "bright_err_n": 2682,
+   "damaged": 2773,
+   "bright_px": 2773,
+   "psnr": 22.410826376064804,
+   "ssim": 0.7725435307454885
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.3908722996711731,
+   "flicker": 6.164757335177056,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 13.80904918548084,
+   "ssim": 0.5562930799778202
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.41339975595474243,
+   "flicker": 4.019189149266468,
+   "bright_err_sum": 112.83308410644531,
+   "bright_err_n": 22333,
+   "damaged": 18503,
+   "bright_px": 23103,
+   "psnr": 14.006866524669473,
+   "ssim": 0.6434304109232817
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.3939591348171234,
+   "flicker": 5.1225397767998135,
+   "bright_err_sum": 39.42616653442383,
+   "bright_err_n": 1689,
+   "damaged": 1746,
+   "bright_px": 1746,
+   "psnr": 12.043955508342483,
+   "ssim": 0.4385203503665093
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.4016871750354767,
+   "flicker": 5.520185652806327,
+   "bright_err_sum": 55.718963623046875,
+   "bright_err_n": 18792,
+   "damaged": 9563,
+   "bright_px": 19440,
+   "psnr": 15.610013828559506,
+   "ssim": 0.6712273666558168
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4152950644493103,
+   "flicker": 4.338619008696813,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 11.815529793595193,
+   "ssim": 0.5033753562577957
+  }
+ },
+ "Retinexformer (ours)": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.3657378554344177,
+   "flicker": 5.548779812071682,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 22.267995800211274,
+   "ssim": 0.8187571475572147
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.39314088225364685,
+   "flicker": 6.378111644218954,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 19.67809955327414,
+   "ssim": 0.7736834576474556
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.35607606172561646,
+   "flicker": 4.893714329595168,
+   "bright_err_sum": 27.33631706237793,
+   "bright_err_n": 2682,
+   "damaged": 2773,
+   "bright_px": 2773,
+   "psnr": 24.694185130803987,
+   "ssim": 0.8019464323024229
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.3922921419143677,
+   "flicker": 5.886203348896996,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 13.727516204807822,
+   "ssim": 0.56179061381393
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.3675346076488495,
+   "flicker": 3.6233991882368537,
+   "bright_err_sum": 276.283447265625,
+   "bright_err_n": 22333,
+   "damaged": 20268,
+   "bright_px": 23103,
+   "psnr": 16.026290742543743,
+   "ssim": 0.7079348965685686
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.39300817251205444,
+   "flicker": 4.925752242748746,
+   "bright_err_sum": 25.499359130859375,
+   "bright_err_n": 1689,
+   "damaged": 1746,
+   "bright_px": 1746,
+   "psnr": 11.780054085688912,
+   "ssim": 0.44421605421943683
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.33757367730140686,
+   "flicker": 5.835200280424996,
+   "bright_err_sum": 595.051513671875,
+   "bright_err_n": 18792,
+   "damaged": 14626,
+   "bright_px": 19440,
+   "psnr": 19.82250379383806,
+   "ssim": 0.7406606127219879
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4043033719062805,
+   "flicker": 4.442684449627271,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 12.154993807254018,
+   "ssim": 0.510219757106494
+  }
+ },
+ "Zero-DCE (ours)": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.3617236316204071,
+   "flicker": 8.239450032712853,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 20.309200290902545,
+   "ssim": 0.6029035684732665
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.3750186562538147,
+   "flicker": 7.646467352822394,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 19.445622522676793,
+   "ssim": 0.6151329475784449
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.3630983531475067,
+   "flicker": 8.467947973986911,
+   "bright_err_sum": 0.018790841102600098,
+   "bright_err_n": 2682,
+   "damaged": 0,
+   "bright_px": 2773,
+   "psnr": 20.132682557798677,
+   "ssim": 0.6066074760237196
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.3916444480419159,
+   "flicker": 10.636837630856421,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 13.414454944332727,
+   "ssim": 0.4251306433486355
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.4892183542251587,
+   "flicker": 5.049159422675378,
+   "bright_err_sum": 40.970458984375,
+   "bright_err_n": 22333,
+   "damaged": 0,
+   "bright_px": 23103,
+   "psnr": 10.728424072941595,
+   "ssim": 0.46809764190877073
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.43218040466308594,
+   "flicker": 7.91177891935548,
+   "bright_err_sum": 1.3888819217681885,
+   "bright_err_n": 1689,
+   "damaged": 1746,
+   "bright_px": 1746,
+   "psnr": 10.605166785118609,
+   "ssim": 0.3142336196590509
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.43391039967536926,
+   "flicker": 7.824697586481842,
+   "bright_err_sum": 45.21369171142578,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 13.04803772466033,
+   "ssim": 0.5038946615003922
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.417105495929718,
+   "flicker": 7.114714136546426,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 11.411692557930097,
+   "ssim": 0.39108338396827347
+  }
+ },
+ "FT v3 w1": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.38543564081192017,
+   "flicker": 2.867858648686306,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 20.069279258940693,
+   "ssim": 0.799958803226778
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.40545743703842163,
+   "flicker": 2.3528681572234227,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.74950355390107,
+   "ssim": 0.7461879304837118
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.40040528774261475,
+   "flicker": 2.6748670877888605,
+   "bright_err_sum": 4.015928268432617,
+   "bright_err_n": 2682,
+   "damaged": 0,
+   "bright_px": 2773,
+   "psnr": 18.467792413975015,
+   "ssim": 0.7382919682823871
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.37510135769844055,
+   "flicker": 4.5618651387423785,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 14.631686265172512,
+   "ssim": 0.6056975059310613
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.48368769884109497,
+   "flicker": 2.5384209117931102,
+   "bright_err_sum": 55.24333953857422,
+   "bright_err_n": 22333,
+   "damaged": 0,
+   "bright_px": 23103,
+   "psnr": 11.25091667566431,
+   "ssim": 0.5803749299870647
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.42602068185806274,
+   "flicker": 3.631249369529598,
+   "bright_err_sum": 3.2276172637939453,
+   "bright_err_n": 1689,
+   "damaged": 0,
+   "bright_px": 1746,
+   "psnr": 10.834393680795513,
+   "ssim": 0.4372814042095496
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.4081043303012848,
+   "flicker": 3.6246160554456064,
+   "bright_err_sum": 54.410343170166016,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 14.703153078382973,
+   "ssim": 0.6830484912305295
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.39283230900764465,
+   "flicker": 3.456967379458648,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 12.654971462771565,
+   "ssim": 0.5492563328354049
+  }
+ },
+ "FT v4 gate": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.4007479250431061,
+   "flicker": 2.5984938389747083,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 19.09719123951855,
+   "ssim": 0.797475955238249
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.40799015760421753,
+   "flicker": 2.2983623374875948,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.59186896543877,
+   "ssim": 0.746412290954543
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.4160465896129608,
+   "flicker": 2.7438037809897806,
+   "bright_err_sum": 5.230869293212891,
+   "bright_err_n": 2682,
+   "damaged": 15,
+   "bright_px": 2773,
+   "psnr": 18.0661835488197,
+   "ssim": 0.7358363444288777
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.38981911540031433,
+   "flicker": 4.424145857095468,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 13.950062584972564,
+   "ssim": 0.5900809345560388
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.4348432421684265,
+   "flicker": 2.598803027677902,
+   "bright_err_sum": 53.86695861816406,
+   "bright_err_n": 22333,
+   "damaged": 61,
+   "bright_px": 23103,
+   "psnr": 12.987275993494988,
+   "ssim": 0.641438420929335
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.40815386176109314,
+   "flicker": 3.6471928635595194,
+   "bright_err_sum": 3.3823959827423096,
+   "bright_err_n": 1689,
+   "damaged": 0,
+   "bright_px": 1746,
+   "psnr": 11.39006410610499,
+   "ssim": 0.45734030143370547
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.4181119203567505,
+   "flicker": 3.6153428366839377,
+   "bright_err_sum": 52.021060943603516,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 14.400834950776723,
+   "ssim": 0.6779964153089484
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4045163094997406,
+   "flicker": 3.442316090431851,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 12.144901089513468,
+   "ssim": 0.5397677941323592
+  }
+ },
+ "FT v4 p25": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.41123199462890625,
+   "flicker": 2.5517863388289412,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.56082595940375,
+   "ssim": 0.7932090621721634
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.41592198610305786,
+   "flicker": 2.246558001181712,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.26585360949742,
+   "ssim": 0.7485449284887068
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.4127374589443207,
+   "flicker": 2.5868159364917944,
+   "bright_err_sum": 4.896572113037109,
+   "bright_err_n": 2682,
+   "damaged": 2398,
+   "bright_px": 2773,
+   "psnr": 20.0161484138403,
+   "ssim": 0.7717402708268463
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.38842445611953735,
+   "flicker": 4.491121515691807,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 14.058862442055888,
+   "ssim": 0.591459888701192
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.4131552278995514,
+   "flicker": 2.6950385026850605,
+   "bright_err_sum": 55.13603973388672,
+   "bright_err_n": 22333,
+   "damaged": 0,
+   "bright_px": 23103,
+   "psnr": 13.914041196745693,
+   "ssim": 0.668915091234049
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.4276122450828552,
+   "flicker": 3.604521560972509,
+   "bright_err_sum": 2.7984464168548584,
+   "bright_err_n": 1689,
+   "damaged": 25,
+   "bright_px": 1746,
+   "psnr": 10.7895265765688,
+   "ssim": 0.4338199364541418
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.4074018597602844,
+   "flicker": 3.593071125178107,
+   "bright_err_sum": 54.711280822753906,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 14.787311071294756,
+   "ssim": 0.6871731146859411
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4109496772289276,
+   "flicker": 3.282658452281038,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 11.93780106519306,
+   "ssim": 0.5342979720072795
+  }
+ },
+ "Retinexformer (ours) + blend": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.3657378554344177,
+   "flicker": 5.548779812071682,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 22.267995800211274,
+   "ssim": 0.8187571475572147
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.39314088225364685,
+   "flicker": 6.378111644218954,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 19.67809955327414,
+   "ssim": 0.7736834576474556
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.3561500310897827,
+   "flicker": 4.892259153910342,
+   "bright_err_sum": 21.354129791259766,
+   "bright_err_n": 2682,
+   "damaged": 2773,
+   "bright_px": 2773,
+   "psnr": 24.839188541895144,
+   "ssim": 0.8021425680337896
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.3922921419143677,
+   "flicker": 5.886203348896996,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 13.727516204807822,
+   "ssim": 0.56179061381393
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.3675120770931244,
+   "flicker": 3.6182517595564394,
+   "bright_err_sum": 64.82170104980469,
+   "bright_err_n": 22333,
+   "damaged": 297,
+   "bright_px": 23103,
+   "psnr": 16.05978226403937,
+   "ssim": 0.7094790652013333
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.3930343985557556,
+   "flicker": 4.925082343510176,
+   "bright_err_sum": 14.2728271484375,
+   "bright_err_n": 1689,
+   "damaged": 1746,
+   "bright_px": 1746,
+   "psnr": 11.781957557104862,
+   "ssim": 0.4442774799421791
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.33522748947143555,
+   "flicker": 5.84958302395512,
+   "bright_err_sum": 71.83782958984375,
+   "bright_err_n": 18792,
+   "damaged": 24,
+   "bright_px": 19440,
+   "psnr": 19.752476653526035,
+   "ssim": 0.7399957598363777
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4043011963367462,
+   "flicker": 4.442706973862858,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 12.155043094564226,
+   "ssim": 0.5101930906987131
+  }
+ },
+ "GT": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.2958299517631531,
+   "flicker": 1.6418406180948069,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": null,
+   "ssim": null
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.2985515892505646,
+   "flicker": 1.4895055056889641,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": null,
+   "ssim": null
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.32727059721946716,
+   "flicker": 1.3518512224193338,
+   "bright_err_sum": 0.14366823434829712,
+   "bright_err_n": 2682,
+   "damaged": 0,
+   "bright_px": 2773,
+   "psnr": null,
+   "ssim": null
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.19333668053150177,
+   "flicker": 4.895545953036721,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": null,
+   "ssim": null
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.21814464032649994,
+   "flicker": 4.191350416501616,
+   "bright_err_sum": 88.24922943115234,
+   "bright_err_n": 22333,
+   "damaged": 783,
+   "bright_px": 23103,
+   "psnr": null,
+   "ssim": null
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.14625029265880585,
+   "flicker": 6.314466497213208,
+   "bright_err_sum": 3.163027286529541,
+   "bright_err_n": 1689,
+   "damaged": 1746,
+   "bright_px": 1746,
+   "psnr": null,
+   "ssim": null
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.2471536546945572,
+   "flicker": 3.5436241548019343,
+   "bright_err_sum": 10.246642112731934,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": null,
+   "ssim": null
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.17351016402244568,
+   "flicker": 5.525766012227684,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": null,
+   "ssim": null
+  }
+ },
+ "FT v3 w1 + TF0.5": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.38554617762565613,
+   "flicker": 1.7196858852003625,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 20.069380183079385,
+   "ssim": 0.805703121199796
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.4057078957557678,
+   "flicker": 1.2990900515069896,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.7415802014689,
+   "ssim": 0.7503029823415096
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.4004553556442261,
+   "flicker": 1.4187374163246522,
+   "bright_err_sum": 3.271986961364746,
+   "bright_err_n": 2682,
+   "damaged": 0,
+   "bright_px": 2773,
+   "psnr": 18.479930602924263,
+   "ssim": 0.7464358811345693
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.37529700994491577,
+   "flicker": 2.105027887588524,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 14.64159452524101,
+   "ssim": 0.6197066102943785
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.4836815297603607,
+   "flicker": 1.2406898652337675,
+   "bright_err_sum": 45.5084228515625,
+   "bright_err_n": 22333,
+   "damaged": 0,
+   "bright_px": 23103,
+   "psnr": 11.256804402676602,
+   "ssim": 0.5870523895226237
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.42610660195350647,
+   "flicker": 1.756485410481988,
+   "bright_err_sum": 2.399716377258301,
+   "bright_err_n": 1689,
+   "damaged": 0,
+   "bright_px": 1746,
+   "psnr": 10.840362540439122,
+   "ssim": 0.44649828910459927
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.4082539975643158,
+   "flicker": 1.6784171011898839,
+   "bright_err_sum": 39.85865783691406,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 14.710567295969758,
+   "ssim": 0.6958009719942382
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.3929213881492615,
+   "flicker": 1.7352601775951828,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 12.66164719438483,
+   "ssim": 0.5600885998501658
+  }
+ },
+ "FT v4 gate + TF0.5": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.40088731050491333,
+   "flicker": 1.5410306973265377,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 19.096273837721938,
+   "ssim": 0.8034582491445553
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.4081780016422272,
+   "flicker": 1.2795400776318595,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.587310083096135,
+   "ssim": 0.7504690054202933
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.41609418392181396,
+   "flicker": 1.4615016798688765,
+   "bright_err_sum": 3.8324177265167236,
+   "bright_err_n": 2682,
+   "damaged": 10,
+   "bright_px": 2773,
+   "psnr": 18.07840708057965,
+   "ssim": 0.744312095803469
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.3899870216846466,
+   "flicker": 2.0390591727990808,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 13.959915881146115,
+   "ssim": 0.6043594479414228
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.43483540415763855,
+   "flicker": 1.2680291983122074,
+   "bright_err_sum": 43.244407653808594,
+   "bright_err_n": 22333,
+   "damaged": 56,
+   "bright_px": 23103,
+   "psnr": 12.993309819626834,
+   "ssim": 0.6478073561892854
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.40825751423835754,
+   "flicker": 1.7631879373588248,
+   "bright_err_sum": 2.456738233566284,
+   "bright_err_n": 1689,
+   "damaged": 0,
+   "bright_px": 1746,
+   "psnr": 11.395207067898436,
+   "ssim": 0.46618032674838866
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.41828662157058716,
+   "flicker": 1.677798995502078,
+   "bright_err_sum": 37.00791931152344,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 14.406838715725378,
+   "ssim": 0.690532312518024
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4046049416065216,
+   "flicker": 1.7259581208090076,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 12.151178312666177,
+   "ssim": 0.5509105017136667
+  }
+ },
+ "FT v4 p25 + TF0.5": {
+  "pair1": {
+   "part": "indoor",
+   "luma": 0.4113856852054596,
+   "flicker": 1.485700228263017,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.558281027661504,
+   "ssim": 0.7996151191950184
+  },
+  "pair11": {
+   "part": "indoor",
+   "luma": 0.4161207973957062,
+   "flicker": 1.2481819191163426,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 18.260973912334443,
+   "ssim": 0.7526243436612426
+  },
+  "pair9": {
+   "part": "indoor",
+   "luma": 0.41276121139526367,
+   "flicker": 1.359788678753626,
+   "bright_err_sum": 3.7810888290405273,
+   "bright_err_n": 2682,
+   "damaged": 2400,
+   "bright_px": 2773,
+   "psnr": 20.03664215875074,
+   "ssim": 0.7805797442284955
+  },
+  "MVI_0975": {
+   "part": "outdoor",
+   "luma": 0.3886038661003113,
+   "flicker": 2.0652929525341,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 14.067212964390706,
+   "ssim": 0.6055438862010704
+  },
+  "MVI_1001": {
+   "part": "outdoor",
+   "luma": 0.41316860914230347,
+   "flicker": 1.317702129304011,
+   "bright_err_sum": 44.653663635253906,
+   "bright_err_n": 22333,
+   "damaged": 0,
+   "bright_px": 23103,
+   "psnr": 13.920759403555815,
+   "ssim": 0.6763585411451051
+  },
+  "MVI_1003": {
+   "part": "outdoor",
+   "luma": 0.4277171194553375,
+   "flicker": 1.7444078680347175,
+   "bright_err_sum": 2.071671962738037,
+   "bright_err_n": 1689,
+   "damaged": 31,
+   "bright_px": 1746,
+   "psnr": 10.79453109587092,
+   "ssim": 0.44253510163861914
+  },
+  "MVI_1026": {
+   "part": "outdoor",
+   "luma": 0.40754157304763794,
+   "flicker": 1.6603704180587013,
+   "bright_err_sum": 38.44717788696289,
+   "bright_err_n": 18792,
+   "damaged": 0,
+   "bright_px": 19440,
+   "psnr": 14.794862946886262,
+   "ssim": 0.699473413168794
+  },
+  "MVI_1030": {
+   "part": "outdoor",
+   "luma": 0.4110881984233856,
+   "flicker": 1.6565533670450219,
+   "bright_err_sum": 0.0,
+   "bright_err_n": 0,
+   "damaged": 0,
+   "bright_px": 0,
+   "psnr": 11.94155952808496,
+   "ssim": 0.544535236401405
+  }
+ }
+}

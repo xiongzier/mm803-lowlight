@@ -1,6 +1,6 @@
 diff --git a/basicsr/data/mixed_exposure.py b/basicsr/data/mixed_exposure.py
 new file mode 100644
-index 0000000..f7b2e7d
+index 0000000..6c97daa
 --- /dev/null
 +++ b/basicsr/data/mixed_exposure.py
 @@ -0,0 +1,25 @@
@@ -14,7 +14,7 @@ index 0000000..f7b2e7d
 +import numpy as np
 +
 +
-+def mixed_exposure(gt, lq, max_gain=2.5, gate=False):
++def mixed_exposure(gt, lq, max_gain=2.5, gate=False, gate_lo=0.35, gate_hi=0.65):
 +    h, w = gt.shape[:2]
 +    n = random.randint(2, 5)
 +    field = cv2.resize(np.random.rand(n, n).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
@@ -25,12 +25,12 @@ index 0000000..f7b2e7d
 +        # keep the input only where the target is really bright; dark pixels always come from the low-light capture,
 +        # so "dark in the input" never means "leave it dark"
 +        y = np.clip(gt * (1 + m * (gain - 1)), 0, 1) @ np.array([0.114, 0.587, 0.299], np.float32)  # BGR
-+        g = np.clip((cv2.GaussianBlur(y.astype(np.float32), (0, 0), 3) - 0.35) / 0.3, 0, 1)
++        g = np.clip((cv2.GaussianBlur(y.astype(np.float32), (0, 0), 3) - gate_lo) / (gate_hi - gate_lo), 0, 1)
 +        m = m * (g * g * (3 - 2 * g))[..., None]
 +    target = np.clip(gt * (1 + m * (gain - 1)), 0, 1).astype(np.float32)
 +    return target, (m * target + (1 - m) * lq).astype(np.float32)
 diff --git a/basicsr/data/paired_image_dataset.py b/basicsr/data/paired_image_dataset.py
-index 2e48f7c..8dddd2d 100644
+index 2e48f7c..a54b0dd 100644
 --- a/basicsr/data/paired_image_dataset.py
 +++ b/basicsr/data/paired_image_dataset.py
 @@ -6,6 +6,7 @@ from basicsr.data.data_util import (paired_paths_from_folder,
@@ -41,7 +41,7 @@ index 2e48f7c..8dddd2d 100644
  from basicsr.utils import FileClient, imfrombytes, img2tensor, padding, padding_DP, imfrombytesDP
  
  import random
-@@ -113,7 +114,11 @@ class Dataset_PairedImage(data.Dataset):
+@@ -113,7 +114,13 @@ class Dataset_PairedImage(data.Dataset):
              # flip, rotation augmentations
              if self.geometric_augs:
                  img_gt, img_lq = random_augmentation(img_gt, img_lq)
@@ -49,8 +49,50 @@ index 2e48f7c..8dddd2d 100644
 +
 +            # mixed-exposure augmentation (off unless mixed_exposure_prob is set in the config)
 +            if random.random() < self.opt.get('mixed_exposure_prob', 0):
-+                img_gt, img_lq = mixed_exposure(img_gt, img_lq, gate=self.opt.get('mixed_exposure_gate', False))
++                img_gt, img_lq = mixed_exposure(img_gt, img_lq, gate=self.opt.get('mixed_exposure_gate', False),
++                                                 gate_lo=self.opt.get('mixed_exposure_gate_lo', 0.35), gate_hi=self.opt.get('mixed_exposure_gate_hi', 0.65),
++                                                 max_gain=self.opt.get('mixed_exposure_max_gain', 2.5))
 +
          # BGR to RGB, HWC to CHW, numpy to tensor
          img_gt, img_lq = img2tensor([img_gt, img_lq],
                                      bgr2rgb=True,
+diff --git a/basicsr/models/image_restoration_model.py b/basicsr/models/image_restoration_model.py
+index f77a189..067d9e7 100644
+--- a/basicsr/models/image_restoration_model.py
++++ b/basicsr/models/image_restoration_model.py
+@@ -171,8 +171,24 @@ class ImageCleanModel(BaseModel):
+     def optimize_parameters(self, current_iter):
+         self.optimizer_g.zero_grad()
+ 
++        cons = self.opt['train'].get('consistency')
+         with autocast(enabled=self.use_amp):
+-            preds = self.net_g(self.lq)
++            if cons:
++                # temporal-consistency proxy from single images: a second copy with fresh noise and a small shift
++                # stands in for the next video frame; the two outputs must agree after undoing the shift
++                x = self.lq; b = x.size(0)
++                a_ = torch.rand(b, 1, 1, 1, device=x.device) * cons['noise_a']
++                c_ = torch.rand(b, 1, 1, 1, device=x.device) * cons['noise_b']
++                x2 = (x + torch.randn_like(x) * torch.sqrt(a_ * x.clamp(min=0) + c_)).clamp(0, 1)
++                x2 = torch.round(x2 * 255) / 255  # 8-bit quantisation, as in real frames
++                s = cons['max_shift']; dy, dx = random.randint(-s, s), random.randint(-s, s)
++                out = self.net_g(torch.cat([x, torch.roll(x2, (dy, dx), (2, 3))]))
++                o1, o2 = out.chunk(2)
++                o2 = torch.roll(o2, (-dy, -dx), (2, 3)); m = cons.get('crop', 8)
++                l_cons = cons['weight'] * (o1 - o2)[..., m:-m, m:-m].abs().mean()
++                preds = [o1]
++            else:
++                preds = self.net_g(self.lq)
+             if not isinstance(preds, list):
+                 preds = [preds]
+ 
+@@ -185,6 +201,9 @@ class ImageCleanModel(BaseModel):
+                 l_pix += self.cri_pix(pred, self.gt) #此处统计batch的loss
+ 
+             loss_dict['l_pix'] = l_pix
++            if cons:
++                loss_dict['l_cons'] = l_cons
++                l_pix = l_pix + l_cons
+ 
+         self.amp_scaler.scale(l_pix).backward()
+         self.amp_scaler.unscale_(self.optimizer_g) # 在梯度裁剪前先unscale梯度

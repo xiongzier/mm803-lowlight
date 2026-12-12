@@ -1,0 +1,247 @@
+Disable distributed.
+iter (20261211_193603),psnr
+2026-12-11 19:36:03,866 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.2.0+2dd9ae0
+	PyTorch: 2.4.1+cu121
+	TorchVision: 0.19.1+cu121
+2026-12-11 19:36:03,866 INFO: 
+  name: FT_v4_p25
+  model_type: ImageCleanModel
+  scale: 1
+  num_gpu: 1
+  manual_seed: 100
+  datasets:[
+    train:[
+      name: TrainSet
+      type: Dataset_PairedImage
+      dataroot_gt: data/LOLv1/Train/target
+      dataroot_lq: data/LOLv1/Train/input
+      geometric_augs: True
+      mixed_exposure_prob: 0.25
+      mixed_exposure_gate: True
+      filename_tmpl: {}
+      io_backend:[
+        type: disk
+      ]
+      use_shuffle: True
+      num_worker_per_gpu: 8
+      batch_size_per_gpu: 8
+      mini_batch_sizes: [8]
+      iters: [300000]
+      gt_size: 128
+      gt_sizes: [128]
+      dataset_enlarge_ratio: 1
+      prefetch_mode: None
+      phase: train
+      scale: 1
+    ]
+    val:[
+      name: ValSet
+      type: Dataset_PairedImage
+      dataroot_gt: data/LOLv1/Test/target
+      dataroot_lq: data/LOLv1/Test/input
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 1
+    ]
+  ]
+  network_g:[
+    type: RetinexFormer
+    in_channels: 3
+    out_channels: 3
+    n_feat: 40
+    stage: 1
+    num_blocks: [1, 2, 2]
+  ]
+  path:[
+    pretrain_network_g: experiments/Repro_RetinexFormer_LOL_v1/models/net_g_150000.pth
+    strict_load_g: True
+    resume_state: None
+    root: ./Retinexformer
+    experiments_root: ./Retinexformer/experiments/FT_v4_p25
+    models: ./Retinexformer/experiments/FT_v4_p25/models
+    training_states: ./Retinexformer/experiments/FT_v4_p25/training_states
+    log: ./Retinexformer/experiments/FT_v4_p25
+    visualization: ./Retinexformer/experiments/FT_v4_p25/visualization
+  ]
+  train:[
+    total_iter: 30000
+    warmup_iter: -1
+    use_grad_clip: True
+    scheduler:[
+      type: CosineAnnealingRestartCyclicLR
+      periods: [30000]
+      restart_weights: [1]
+      eta_mins: [1e-06]
+    ]
+    consistency:[
+      weight: 1
+      noise_a: 0.001
+      noise_b: 2e-05
+      max_shift: 2
+      crop: 8
+    ]
+    mixing_augs:[
+      mixup: True
+      mixup_beta: 1.2
+      use_identity: True
+    ]
+    optim_g:[
+      type: Adam
+      lr: 0.0001
+      betas: [0.9, 0.999]
+    ]
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1
+      reduction: mean
+    ]
+  ]
+  val:[
+    window_size: 4
+    val_freq: 5000.0
+    save_img: False
+    rgb2bgr: True
+    use_image: False
+    max_minibatch: 8
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 500
+    save_checkpoint_freq: 5000.0
+    use_tb_logger: True
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  is_train: True
+  dist: False
+  rank: 0
+  world_size: 1
+  rename_flag: False
+
+2026-12-11 19:36:03,910 INFO: Dataset Dataset_PairedImage - TrainSet is created.
+2026-12-11 19:36:03,910 INFO: Training statistics:
+	Number of train images: 485
+	Dataset enlarge ratio: 1
+	Batch size per gpu: 8
+	World size (gpu number): 1
+	Require iter number per epoch: 61
+	Total epochs: 492; iters: 30000.
+2026-12-11 19:36:03,911 INFO: Dataset Dataset_PairedImage - ValSet is created.
+2026-12-11 19:36:03,911 INFO: Number of val images/folders in ValSet: 15
+  self.amp_scaler = GradScaler(enabled=self.use_amp)
+2026-12-11 19:36:04,490 INFO: Loading RetinexFormer model from experiments/Repro_RetinexFormer_LOL_v1/models/net_g_150000.pth.
+2026-12-11 19:36:04,746 INFO: Model [ImageCleanModel] is created.
+Not using Automatic Mixed Precision
+ load net keys <built-in method keys of collections.OrderedDict object at 0x7b1af7f087c0>
+2026-12-11 19:36:04,884 INFO: Start training from epoch: 0, iter: 0
+2026-12-11 19:36:05,143 INFO: 
+ Updating Patch_Size to 128 and Batch_Size to 8 
+
+2026-12-11 19:37:55,480 INFO: [FT_v4..][epoch:  8, iter:     500, lr:(9.993e-05,)] [eta: 1:48:40, time (data): 0.211 (0.001)] l_pix: 6.7062e-02 l_cons: 2.7395e-02 
+2026-12-11 19:39:41,160 INFO: [FT_v4..][epoch: 16, iter:   1,000, lr:(9.973e-05,)] [eta: 1:44:29, time (data): 0.207 (0.001)] l_pix: 7.4581e-02 l_cons: 1.0589e-02 
+2026-12-11 19:41:26,842 INFO: [FT_v4..][epoch: 24, iter:   1,500, lr:(9.939e-05,)] [eta: 1:41:55, time (data): 0.210 (0.001)] l_pix: 7.9032e-02 l_cons: 1.0542e-02 
+2026-12-11 19:42:58,463 INFO: [FT_v4..][epoch: 33, iter:   2,000, lr:(9.892e-05,)] [eta: 1:36:28, time (data): 0.198 (0.001)] l_pix: 7.4666e-02 l_cons: 1.1034e-02 
+2026-12-11 19:44:03,053 INFO: [FT_v4..][epoch: 41, iter:   2,500, lr:(9.831e-05,)] [eta: 1:27:39, time (data): 0.198 (0.001)] l_pix: 8.2518e-02 l_cons: 1.0690e-02 
+2026-12-11 19:45:44,719 INFO: [FT_v4..][epoch: 49, iter:   3,000, lr:(9.758e-05,)] [eta: 1:26:57, time (data): 0.202 (0.002)] l_pix: 8.5773e-02 l_cons: 1.1083e-02 
+2026-12-11 19:47:30,791 INFO: [FT_v4..][epoch: 58, iter:   3,500, lr:(9.671e-05,)] [eta: 1:26:32, time (data): 0.211 (0.001)] l_pix: 6.5010e-02 l_cons: 7.9178e-03 
+2026-12-11 19:49:16,527 INFO: [FT_v4..][epoch: 66, iter:   4,000, lr:(9.572e-05,)] [eta: 1:25:45, time (data): 0.212 (0.001)] l_pix: 7.9481e-02 l_cons: 9.8936e-03 
+2026-12-11 19:51:02,055 INFO: [FT_v4..][epoch: 74, iter:   4,500, lr:(9.461e-05,)] [eta: 1:24:43, time (data): 0.185 (0.001)] l_pix: 7.8078e-02 l_cons: 7.1307e-03 
+2026-12-11 19:52:48,015 INFO: [FT_v4..][epoch: 83, iter:   5,000, lr:(9.337e-05,)] [eta: 1:23:35, time (data): 0.209 (0.001)] l_pix: 8.3851e-02 l_cons: 1.6176e-02 
+2026-12-11 19:52:48,016 INFO: Saving models and training states.
+2026-12-11 19:52:51,101 INFO: Validation ValSet,		 # psnr: 22.3093
+5000,22.30929462994155
+2026-12-11 19:54:36,733 INFO: [FT_v4..][epoch: 91, iter:   5,500, lr:(9.202e-05,)] [eta: 1:22:32, time (data): 0.211 (0.001)] l_pix: 6.0872e-02 l_cons: 9.5321e-03 
+2026-12-11 19:56:17,501 INFO: [FT_v4..][epoch: 99, iter:   6,000, lr:(9.055e-05,)] [eta: 1:20:50, time (data): 0.102 (0.001)] l_pix: 7.7195e-02 l_cons: 7.0116e-03 
+2026-12-11 19:57:45,999 INFO: [FT_v4..][epoch:108, iter:   6,500, lr:(8.897e-05,)] [eta: 1:18:23, time (data): 0.100 (0.001)] l_pix: 5.9318e-02 l_cons: 8.8348e-03 
+2026-12-11 19:59:01,944 INFO: [FT_v4..][epoch:116, iter:   7,000, lr:(8.729e-05,)] [eta: 1:15:24, time (data): 0.212 (0.004)] l_pix: 5.7412e-02 l_cons: 8.5178e-03 
+2026-12-11 20:00:47,356 INFO: [FT_v4..][epoch:124, iter:   7,500, lr:(8.551e-05,)] [eta: 1:14:07, time (data): 0.208 (0.001)] l_pix: 8.7812e-02 l_cons: 9.1561e-03 
+2026-12-11 20:02:33,287 INFO: [FT_v4..][epoch:133, iter:   8,000, lr:(8.363e-05,)] [eta: 1:12:47, time (data): 0.214 (0.001)] l_pix: 5.3326e-02 l_cons: 1.0981e-02 
+2026-12-11 20:04:18,742 INFO: [FT_v4..][epoch:141, iter:   8,500, lr:(8.166e-05,)] [eta: 1:11:24, time (data): 0.204 (0.001)] l_pix: 6.0204e-02 l_cons: 1.1112e-02 
+2026-12-11 20:06:04,260 INFO: [FT_v4..][epoch:149, iter:   9,000, lr:(7.960e-05,)] [eta: 1:09:58, time (data): 0.207 (0.001)] l_pix: 5.7159e-02 l_cons: 9.5791e-03 
+2026-12-11 20:07:50,096 INFO: [FT_v4..][epoch:158, iter:   9,500, lr:(7.746e-05,)] [eta: 1:08:30, time (data): 0.210 (0.001)] l_pix: 6.3597e-02 l_cons: 1.0072e-02 
+2026-12-11 20:09:34,813 INFO: [FT_v4..][epoch:166, iter:  10,000, lr:(7.525e-05,)] [eta: 1:06:59, time (data): 0.102 (0.001)] l_pix: 4.9998e-02 l_cons: 8.3649e-03 
+2026-12-11 20:09:34,813 INFO: Saving models and training states.
+2026-12-11 20:09:36,075 INFO: Validation ValSet,		 # psnr: 22.6989
+10000,22.698937596187815
+2026-12-11 20:11:04,269 INFO: [FT_v4..][epoch:174, iter:  10,500, lr:(7.298e-05,)] [eta: 1:04:58, time (data): 0.100 (0.001)] l_pix: 1.0313e-01 l_cons: 5.4928e-03 
+2026-12-11 20:12:18,353 INFO: [FT_v4..][epoch:183, iter:  11,000, lr:(7.064e-05,)] [eta: 1:02:33, time (data): 0.206 (0.001)] l_pix: 6.3340e-02 l_cons: 8.9766e-03 
+2026-12-11 20:14:03,922 INFO: [FT_v4..][epoch:191, iter:  11,500, lr:(6.824e-05,)] [eta: 1:01:05, time (data): 0.199 (0.001)] l_pix: 7.6958e-02 l_cons: 7.9673e-03 
+2026-12-11 20:15:49,519 INFO: [FT_v4..][epoch:199, iter:  12,000, lr:(6.580e-05,)] [eta: 0:59:36, time (data): 0.210 (0.001)] l_pix: 8.6213e-02 l_cons: 6.9881e-03 
+2026-12-11 20:17:35,387 INFO: [FT_v4..][epoch:208, iter:  12,500, lr:(6.332e-05,)] [eta: 0:58:06, time (data): 0.204 (0.001)] l_pix: 3.0367e-02 l_cons: 6.1504e-03 
+2026-12-11 20:19:20,923 INFO: [FT_v4..][epoch:216, iter:  13,000, lr:(6.080e-05,)] [eta: 0:56:34, time (data): 0.212 (0.002)] l_pix: 7.1631e-02 l_cons: 1.9098e-02 
+2026-12-11 20:21:06,464 INFO: [FT_v4..][epoch:224, iter:  13,500, lr:(5.825e-05,)] [eta: 0:55:01, time (data): 0.199 (0.001)] l_pix: 8.9135e-02 l_cons: 6.5321e-03 
+2026-12-11 20:22:52,255 INFO: [FT_v4..][epoch:233, iter:  14,000, lr:(5.568e-05,)] [eta: 0:53:28, time (data): 0.210 (0.001)] l_pix: 3.6789e-02 l_cons: 7.8666e-03 
+2026-12-11 20:24:21,319 INFO: [FT_v4..][epoch:241, iter:  14,500, lr:(5.310e-05,)] [eta: 0:51:35, time (data): 0.102 (0.002)] l_pix: 6.4528e-02 l_cons: 5.6341e-03 
+2026-12-11 20:25:29,666 INFO: [FT_v4..][epoch:249, iter:  15,000, lr:(5.051e-05,)] [eta: 0:49:24, time (data): 0.202 (0.001)] l_pix: 5.8223e-02 l_cons: 6.2513e-03 
+2026-12-11 20:25:29,666 INFO: Saving models and training states.
+2026-12-11 20:25:31,581 INFO: Validation ValSet,		 # psnr: 22.7369
+15000,22.736925947175262
+2026-12-11 20:27:17,472 INFO: [FT_v4..][epoch:258, iter:  15,500, lr:(4.791e-05,)] [eta: 0:47:54, time (data): 0.210 (0.001)] l_pix: 3.6972e-02 l_cons: 8.1177e-03 
+2026-12-11 20:29:02,630 INFO: [FT_v4..][epoch:266, iter:  16,000, lr:(4.533e-05,)] [eta: 0:46:20, time (data): 0.213 (0.001)] l_pix: 7.1435e-02 l_cons: 6.8763e-03 
+2026-12-11 20:30:47,671 INFO: [FT_v4..][epoch:274, iter:  16,500, lr:(4.276e-05,)] [eta: 0:44:45, time (data): 0.200 (0.001)] l_pix: 8.0649e-02 l_cons: 6.8023e-03 
+2026-12-11 20:32:33,023 INFO: [FT_v4..][epoch:283, iter:  17,000, lr:(4.021e-05,)] [eta: 0:43:10, time (data): 0.208 (0.001)] l_pix: 1.0163e-01 l_cons: 9.9782e-03 
+2026-12-11 20:34:18,089 INFO: [FT_v4..][epoch:291, iter:  17,500, lr:(3.769e-05,)] [eta: 0:41:34, time (data): 0.207 (0.001)] l_pix: 3.8734e-02 l_cons: 8.1180e-03 
+2026-12-11 20:36:03,165 INFO: [FT_v4..][epoch:299, iter:  18,000, lr:(3.521e-05,)] [eta: 0:39:58, time (data): 0.185 (0.001)] l_pix: 8.3295e-02 l_cons: 6.0953e-03 
+2026-12-11 20:37:35,180 INFO: [FT_v4..][epoch:308, iter:  18,500, lr:(3.277e-05,)] [eta: 0:38:13, time (data): 0.196 (0.001)] l_pix: 6.2355e-02 l_cons: 7.3097e-03 
+2026-12-11 20:38:51,799 INFO: [FT_v4..][epoch:316, iter:  19,000, lr:(3.037e-05,)] [eta: 0:36:20, time (data): 0.203 (0.001)] l_pix: 4.6967e-02 l_cons: 7.2734e-03 
+2026-12-11 20:40:36,864 INFO: [FT_v4..][epoch:324, iter:  19,500, lr:(2.803e-05,)] [eta: 0:34:44, time (data): 0.205 (0.001)] l_pix: 5.4031e-02 l_cons: 1.1956e-02 
+2026-12-11 20:42:22,340 INFO: [FT_v4..][epoch:333, iter:  20,000, lr:(2.575e-05,)] [eta: 0:33:08, time (data): 0.209 (0.001)] l_pix: 3.6861e-02 l_cons: 8.0670e-03 
+2026-12-11 20:42:22,340 INFO: Saving models and training states.
+2026-12-11 20:42:24,202 INFO: Validation ValSet,		 # psnr: 22.7635
+20000,22.76347108795761
+2026-12-11 20:44:09,269 INFO: [FT_v4..][epoch:341, iter:  20,500, lr:(2.354e-05,)] [eta: 0:31:32, time (data): 0.208 (0.001)] l_pix: 4.4212e-02 l_cons: 1.4394e-02 
+2026-12-11 20:45:54,297 INFO: [FT_v4..][epoch:349, iter:  21,000, lr:(2.141e-05,)] [eta: 0:29:55, time (data): 0.195 (0.001)] l_pix: 8.7657e-02 l_cons: 6.7401e-03 
+2026-12-11 20:47:39,709 INFO: [FT_v4..][epoch:358, iter:  21,500, lr:(1.935e-05,)] [eta: 0:28:17, time (data): 0.207 (0.001)] l_pix: 3.9883e-02 l_cons: 1.2554e-02 
+2026-12-11 20:49:24,866 INFO: [FT_v4..][epoch:366, iter:  22,000, lr:(1.738e-05,)] [eta: 0:26:39, time (data): 0.210 (0.001)] l_pix: 5.3511e-02 l_cons: 5.8841e-03 
+2026-12-11 20:50:55,800 INFO: [FT_v4..][epoch:374, iter:  22,500, lr:(1.550e-05,)] [eta: 0:24:56, time (data): 0.101 (0.002)] l_pix: 7.1972e-02 l_cons: 8.7162e-03 
+2026-12-11 20:52:12,145 INFO: [FT_v4..][epoch:383, iter:  23,000, lr:(1.372e-05,)] [eta: 0:23:09, time (data): 0.197 (0.001)] l_pix: 3.0773e-02 l_cons: 7.9559e-03 
+2026-12-11 20:53:54,569 INFO: [FT_v4..][epoch:391, iter:  23,500, lr:(1.203e-05,)] [eta: 0:21:31, time (data): 0.212 (0.001)] l_pix: 9.6039e-02 l_cons: 8.6719e-03 
+2026-12-11 20:55:39,668 INFO: [FT_v4..][epoch:399, iter:  24,000, lr:(1.046e-05,)] [eta: 0:19:53, time (data): 0.210 (0.001)] l_pix: 3.7001e-02 l_cons: 8.1357e-03 
+2026-12-11 20:57:25,117 INFO: [FT_v4..][epoch:408, iter:  24,500, lr:(8.989e-06,)] [eta: 0:18:15, time (data): 0.205 (0.001)] l_pix: 2.1090e-02 l_cons: 9.0827e-03 
+2026-12-11 20:59:10,216 INFO: [FT_v4..][epoch:416, iter:  25,000, lr:(7.634e-06,)] [eta: 0:16:36, time (data): 0.206 (0.001)] l_pix: 5.0323e-02 l_cons: 9.5377e-03 
+2026-12-11 20:59:10,216 INFO: Saving models and training states.
+2026-12-11 20:59:12,084 INFO: Validation ValSet,		 # psnr: 22.7488
+25000,22.74880291299684
+2026-12-11 21:00:57,190 INFO: [FT_v4..][epoch:424, iter:  25,500, lr:(6.398e-06,)] [eta: 0:14:58, time (data): 0.207 (0.001)] l_pix: 5.6578e-02 l_cons: 8.0890e-03 
+2026-12-11 21:02:42,609 INFO: [FT_v4..][epoch:433, iter:  26,000, lr:(5.282e-06,)] [eta: 0:13:19, time (data): 0.211 (0.001)] l_pix: 4.6940e-02 l_cons: 1.1552e-02 
+2026-12-11 21:04:17,427 INFO: [FT_v4..][epoch:441, iter:  26,500, lr:(4.290e-06,)] [eta: 0:11:38, time (data): 0.197 (0.001)] l_pix: 6.1195e-02 l_cons: 7.1016e-03 
+2026-12-11 21:05:41,064 INFO: [FT_v4..][epoch:449, iter:  27,000, lr:(3.424e-06,)] [eta: 0:09:57, time (data): 0.099 (0.001)] l_pix: 6.5532e-02 l_cons: 5.2972e-03 
+2026-12-11 21:07:16,931 INFO: [FT_v4..][epoch:458, iter:  27,500, lr:(2.688e-06,)] [eta: 0:08:17, time (data): 0.209 (0.001)] l_pix: 3.9099e-02 l_cons: 8.2417e-03 
+2026-12-11 21:09:02,160 INFO: [FT_v4..][epoch:466, iter:  28,000, lr:(2.083e-06,)] [eta: 0:06:38, time (data): 0.182 (0.001)] l_pix: 7.0995e-02 l_cons: 8.4232e-03 
+2026-12-11 21:10:47,243 INFO: [FT_v4..][epoch:474, iter:  28,500, lr:(1.610e-06,)] [eta: 0:04:58, time (data): 0.206 (0.001)] l_pix: 7.6234e-02 l_cons: 6.2873e-03 
+2026-12-11 21:12:32,695 INFO: [FT_v4..][epoch:483, iter:  29,000, lr:(1.272e-06,)] [eta: 0:03:19, time (data): 0.209 (0.001)] l_pix: 5.3284e-02 l_cons: 1.0105e-02 
+2026-12-11 21:14:17,820 INFO: [FT_v4..][epoch:491, iter:  29,500, lr:(1.068e-06,)] [eta: 0:01:39, time (data): 0.211 (0.001)] l_pix: 8.6092e-02 l_cons: 1.0166e-02 
+2026-12-11 21:16:02,846 INFO: [FT_v4..][epoch:499, iter:  30,000, lr:(1.000e-06,)] [eta: 0:00:00, time (data): 0.206 (0.001)] l_pix: 6.6369e-02 l_cons: 5.8324e-03 
+2026-12-11 21:16:02,847 INFO: Saving models and training states.
+2026-12-11 21:16:04,746 INFO: Validation ValSet,		 # psnr: 22.8744
+30000,22.874374345035
+2026-12-11 21:16:05,080 INFO: End of training. Time consumed: 1:40:00
+2026-12-11 21:16:05,080 INFO: Save the latest model.
+2026-12-11 21:16:06,848 INFO: Validation ValSet,		 # psnr: 22.8729

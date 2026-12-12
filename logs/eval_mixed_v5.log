@@ -1,0 +1,7 @@
+Input                            LOL 7.77 | Mix 9.17 dark 7.79 bright 100.00 ssim 0.408 | real: damaged 0.0% fail>1/5/20%: 0/0/0 of 84
+Retinexformer (official)         LOL 25.17 | Mix 11.50 dark 18.52 bright 6.76 ssim 0.653 | real: damaged 56.5% fail>1/5/20%: 82/79/76 of 84
+Retinexformer (ours)             LOL 23.27 | Mix 11.97 dark 18.99 bright 7.22 ssim 0.658 | real: damaged 60.9% fail>1/5/20%: 84/84/77 of 84
+Zero-DCE (ours)                  LOL 17.02 | Mix 15.50 dark 16.89 bright 15.33 ssim 0.627 | real: damaged 4.1% fail>1/5/20%: 26/14/5 of 84
+FT v5 p25 g15                    LOL 22.81 | Mix 18.43 dark 21.01 bright 15.93 ssim 0.787 | real: damaged 1.1% fail>1/5/20%: 11/3/2 of 84
+FT v5 p15                        LOL 23.36 | Mix 18.04 dark 20.83 bright 15.27 ssim 0.785 | real: damaged 0.2% fail>1/5/20%: 3/1/0 of 84
+Retinexformer (ours) + blend     LOL 23.27 | Mix 15.26 dark 18.98 bright 13.22 ssim 0.760 | real: damaged 0.1% fail>1/5/20%: 2/0/0 of 84

@@ -3,8 +3,8 @@ import glob, os, subprocess, sys
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from eval_lol import ROOT
-P = [('Input', 'Input'), ('Retinexformer (ours)', 'Retinexformer'), ('FT mixed v2', 'Ours (v2)'), ('GT', 'Normal-light reference')]
-C = [('MVI_0906', 'Lamps are repaired'), ('pair1', 'Limitation: flickering blotches on the wall')]
+P = [('Input', 'Input'), ('Retinexformer (ours)', 'Retinexformer'), ('FT v4 p25 + TF0.5', 'Ours v3 (final)'), ('GT', 'Normal-light reference')]
+C = [('MVI_0906', 'Lamps are repaired, flicker reduced'), ('pair19', 'Indoor: no lamp streak; slightly greyer and softer than Retinexformer')]
 out = f'{ROOT}/figs/video_demo.mp4'
 ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '10', '-i', '-',
                        '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
@@ -20,10 +20,10 @@ for c, cap in C:
             y, x = 56 + 512 * (k // 2), 960 * (k % 2); f[y:y + 512, x:x + 960] = im
         ff.stdin.write(f.tobytes())
 ff.stdin.close(); assert ff.wait() == 0
-M = [('Input', 'Input'), ('Retinexformer (ours)', 'Retinexformer'), ('Retinexformer (ours) + blend', 'Retinexformer + blend'), ('FT mixed v2', 'Ours v2 (final)'), ('GT', 'Reference')]
+M = [('Input', 'Input'), ('Retinexformer (ours)', 'Retinexformer'), ('Retinexformer (ours) + blend', 'Retinexformer + blend'), ('FT mixed v2', 'Ours v2'), ('FT v4 p25 + TF0.5', 'Ours v3 (final)'), ('GT', 'Reference')]
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-fig, ax = plt.subplots(2, 5, figsize=(20, 4.7))
+fig, ax = plt.subplots(2, 6, figsize=(24, 4.7))
 for i, (c, _) in enumerate(C):
     for j, (d, t) in enumerate(M):
         ax[i, j].imshow(cv2.imread(f'{ROOT}/results/video/{d}/{c}/000.png')[..., ::-1]); ax[i, j].axis('off')

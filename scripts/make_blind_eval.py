@@ -4,8 +4,8 @@ import cv2, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from eval_lol import ROOT
-M = ['Zero-DCE (ours)', 'Retinexformer (ours)', 'Retinexformer (ours) + blend', 'FT mixed v2']
-out, key = f'{ROOT}/blind_eval_v2', f'{ROOT}/blind_eval_v2_key_DO_NOT_OPEN.csv'
+M = ['Zero-DCE (ours)', 'Retinexformer (ours)', 'Retinexformer (ours) + blend', 'FT v4 p25']
+out, key = f'{ROOT}/blind_eval_v3', f'{ROOT}/blind_eval_v3_key_DO_NOT_OPEN.csv'
 if os.path.exists(key): sys.exit('key already exists; not overwriting')
 os.makedirs(f'{out}/images')
 photos = sorted(json.load(open(f'{ROOT}/results/mixed_metrics.json'))['Input']['real'])  # photos with >= 2% bright pixels

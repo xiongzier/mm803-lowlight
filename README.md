@@ -2,7 +2,7 @@
 
 MM803 group project, University of Alberta.
 
-**Part 2, our improvement for mixed-exposure scenes: see [RESULTS_PART2.md](RESULTS_PART2.md).** This page covers part 1, the reproduction.
+**Part 2, our improvement for mixed-exposure scenes and video flicker: see [RESULTS_PART2.md](RESULTS_PART2.md).** This page covers part 1, the reproduction.
 
 We retrain two published methods from their official code on one RTX 4080 SUPER (16 GB) and compare them with classical baselines on LOL-v1 and on real photos without ground truth.
 
