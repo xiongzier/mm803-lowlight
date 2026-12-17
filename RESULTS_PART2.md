@@ -14,7 +14,7 @@ Three parts. Parts 1 and 2 change only the training of Retinexformer; part 3 is 
 
 1. **Mixed-exposure augmentation (from v1/v2).** Take a LOL training pair. Draw a smooth random mask and brighten the target inside it by a random gain of 1-2.5. Where the brightened target is really bright (smooth step on blurred brightness, 0.35 to 0.65), use it as the input too, so the network learns to leave bright areas unchanged. Elsewhere keep the real dark input. **v3 applies this to 25% of training crops** (v1/v2: 50%).
 2. **Consistency loss (new in v3).** For each training crop, make a second copy with fresh camera-like noise, 8-bit rounding and a random shift of up to 2 pixels. This copy stands in for the next video frame. The network must give the same output for both copies (L1 after undoing the shift, weight 1). No video is used.
-3. **Temporal filter (new in v3, video only).** Each output frame is averaged with the previous filtered frame after motion compensation (optical flow between the inputs), with weight 0.5. Pixels where the motion is unreliable or the colour differs strongly are not averaged. It uses only our own outputs, never the reference video.
+3. **Temporal filter (new in v3, video only).** Each output frame is averaged with the previous filtered frame after motion compensation (optical flow between the current output and the previous filtered frame), with weight 0.5. Pixels where the motion is unreliable or the colour differs strongly are not averaged. It uses only our own outputs, never the reference video.
 
 Training: fine-tune our part-1 Retinexformer for 30,000 iterations (about 50-100 minutes on one RTX 4080 SUPER). Config: `configs/FT_v4_p25.yml`.
 
@@ -107,6 +107,46 @@ Flicker: average change between neighbouring frames after motion compensation (f
 
 Demo for the slides: [`figs/video_demo.mp4`](figs/video_demo.mp4). Two clips (MVI_0906 outdoor, pair19 indoor, both from the final half), Input / Retinexformer / Ours v3 + filter / reference, slowed to 10 fps, each played three times.
 
+## Blind visual rating
+
+Two raters, both members of this team, scored 20 random real photos and the 8 final-half video clips. Each item showed the input and four unlabelled results in shuffled order. Scores run from 1 (worst) to 5 (best); each rater also picked the single best result per item. The third member did not rate.
+
+**Photos** (20 photos x 2 raters, scores as rated)
+
+| Method | Bright areas | Dark areas | Natural | Picked best (of 40) | Rater 1 / rater 3 |
+|---|---|---|---|---|---|
+| Zero-DCE | 3.50 | 3.42 | 3.50 | 9 | 3 / 6 |
+| Retinexformer | 2.80 | 3.60 | 2.35 | 1 | 1 / 0 |
+| Retinexformer + blend | 3.12 | **3.98** | 3.77 | 14 | 10 / 4 |
+| **Ours v3** | **3.60** | 3.58 | **3.90** | **16** | 6 / 10 |
+
+**Videos** (8 clips x 2 raters)
+
+| Method | Stable | Bright areas | Natural | Picked best (of 16) | Rater 1 / rater 3 |
+|---|---|---|---|---|---|
+| Retinexformer | 2.81 | 3.62 | 2.81 | 1 | 0 / 1 |
+| Retinexformer + blend | 2.88 | **3.75** | 3.19 | 2 | 1 / 1 |
+| Retinexformer + temporal filter | **3.69** | **3.75** | **3.88** | 6 | 4 / 2 |
+| **Ours v3 + temporal filter** | 3.50 | 3.56 | 3.38 | **7** | 3 / 4 |
+
+**Scale problem, must be reported.** On photos the two raters' bright-area and dark-area scores ran in opposite directions (within-photo correlation -0.35 and -0.32). Rater 1 was then reported to have misread these scales and was not asked to re-rate. Reversing these two columns for rater 1 (6 minus the score) gives:
+
+| Method | Bright areas, reversed | Dark areas, reversed |
+|---|---|---|
+| Zero-DCE | 3.05 | **3.88** |
+| Retinexformer | 2.30 | 2.90 |
+| Retinexformer + blend | 3.12 | 2.73 |
+| **Ours v3** | **3.20** | 3.77 |
+
+The reversal was decided after the ratings were in but before the key was opened. It is a guess about what rater 1 meant, and for dark areas it fits poorly: before reversal, rater 1 scored dark areas higher on the photos they picked as best. **Base conclusions on "natural" and "picked best", which are not affected.**
+
+**What the ratings support**
+- On photos, ours is rated more natural than the original Retinexformer (3.90 vs 2.35; 95% interval of the difference 1.08 to 1.98, resampling photos) and is picked best 16 times against 1.
+- On photos, ours and the simple blend are too close to call (16 vs 14 picks; naturalness difference -0.38 to 0.65), and the raters disagree: rater 1 prefers the blend, rater 3 prefers ours.
+- On video, ours and Retinexformer + temporal filter are too close to call (7 vs 6 picks). The raters did not see an advantage for our lamp repair (bright areas 3.56 vs 3.75).
+
+**Limits:** two raters, both on the project and one of them ran the experiments, so recognising our output cannot be ruled out; 8 clips only; no independent raters.
+
 ## What the tests are
 
 - **LOL-v1**: the 15 standard test pairs.
@@ -137,6 +177,8 @@ Demo for the slides: [`figs/video_demo.mp4`](figs/video_demo.mp4). Two clips (MV
 - SDSD clips last about one second, move slowly and contain few bright pixels.
 
 **Do not say**
+- That people preferred our method overall, or that the ratings show better video: the blind rating is a near tie with the blend on photos and with Retinexformer + temporal filter on video.
+- "Independent" or "three" raters.
 - "State of the art", or "better than Retinexformer" without adding "on mixed-exposure images" or "on bright regions and flicker".
 - That we discovered the bright-sky failure.
 - That we improve overall video quality: PSNR goes down indoors.
